@@ -19,7 +19,7 @@ const GooeyNav = () => {
   ];
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    const checkMobile = () => setIsMobile(window.innerWidth < 1024);
     checkMobile();
     window.addEventListener("resize", checkMobile);
     return () => window.removeEventListener("resize", checkMobile);
@@ -57,55 +57,57 @@ const GooeyNav = () => {
     return (
       <>
         <motion.button
-          className="fixed top-6 right-6 z-[1001] w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-glow"
+          className="fixed top-6 right-6 z-[1001] w-14 h-14 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-luxury"
           onClick={() => setIsOpen(!isOpen)}
-          whileHover={{ scale: 1.1 }}
+          whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
+          aria-label="Menu"
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </motion.button>
 
         <AnimatePresence>
           {isOpen && (
-            <motion.nav
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25 }}
-              className="fixed top-0 right-0 bottom-0 w-64 bg-black/95 backdrop-blur-xl border-l border-primary/20 z-[1000] flex flex-col justify-center px-8"
-            >
-              <svg className="absolute" width="0" height="0">
-                <defs>
-                  <filter id="gooey-mobile">
-                    <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
-                    <feColorMatrix
-                      in="blur"
-                      mode="matrix"
-                      values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
-                      result="gooey"
-                    />
-                  </filter>
-                </defs>
-              </svg>
-
-              <div className="space-y-6" style={{ filter: "url(#gooey-mobile)" }}>
-                {sections.map((section) => (
-                  <motion.button
-                    key={section.id}
-                    onClick={() => scrollToSection(section.id)}
-                    className={`block w-full text-left px-6 py-3 rounded-full text-lg font-display transition-all ${
-                      activeSection === section.id
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-white/10 text-white hover:bg-white/20"
-                    }`}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    {section.label}
-                  </motion.button>
-                ))}
-              </div>
-            </motion.nav>
+            <>
+              {/* Overlay */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[999]"
+                onClick={() => setIsOpen(false)}
+              />
+              
+              {/* Menu */}
+              <motion.nav
+                initial={{ x: "100%" }}
+                animate={{ x: 0 }}
+                exit={{ x: "100%" }}
+                transition={{ type: "spring", damping: 30, stiffness: 300 }}
+                className="fixed top-0 right-0 bottom-0 w-80 bg-gradient-to-br from-gray-900 via-black to-gray-900 border-l border-primary/30 z-[1000] flex flex-col justify-center px-6 shadow-2xl"
+              >
+                <div className="space-y-3">
+                  {sections.map((section, index) => (
+                    <motion.button
+                      key={section.id}
+                      onClick={() => scrollToSection(section.id)}
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.05 }}
+                      className={`block w-full text-left px-6 py-4 rounded-xl text-base font-body font-medium transition-all ${
+                        activeSection === section.id
+                          ? "bg-primary text-primary-foreground shadow-glow"
+                          : "bg-muted/10 text-foreground hover:bg-muted/20 hover:text-primary"
+                      }`}
+                      whileHover={{ scale: 1.02, x: 4 }}
+                      whileTap={{ scale: 0.98 }}
+                    >
+                      {section.label}
+                    </motion.button>
+                  ))}
+                </div>
+              </motion.nav>
+            </>
           )}
         </AnimatePresence>
       </>
@@ -113,8 +115,8 @@ const GooeyNav = () => {
   }
 
   return (
-    <nav className="fixed top-8 right-8 z-[1000] glass-panel rounded-full px-6 py-4 shadow-luxury">
-      <ul className="flex items-center gap-2">
+    <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-[1000] glass-panel rounded-full px-6 py-3 shadow-luxury max-w-[90vw] overflow-x-auto">
+      <ul className="flex items-center gap-2 whitespace-nowrap">
         {sections.map((section) => (
           <motion.li key={section.id}>
             <motion.button
