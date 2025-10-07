@@ -54,7 +54,7 @@ interface ScrollStackProps {
 }
 
 const ScrollStack = ({ children }: ScrollStackProps) => {
-  const sectionIds = ["hero", "about", "gallery", "products", "testimonials", "cta"];
+  const sectionIds = ["hero", "about", "gallery", "catalogs", "products", "testimonials", "location", "cta"];
   
   return (
     <div className="relative">
