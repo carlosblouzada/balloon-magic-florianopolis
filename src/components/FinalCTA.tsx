@@ -107,7 +107,7 @@ const FinalCTA = () => {
               Chamar no WhatsApp
             </Button>
             
-            <Button size="lg" variant="outline" onClick={handleInstagram} className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold text-xl rounded-2xl transition-all duration-300 px-[68px] py-[27px]">
+            <Button size="lg" variant="outline" onClick={handleInstagram} className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold text-xl rounded-2xl transition-all duration-300 px-[68px] py-0">
               <Instagram className="mr-3 h-6 w-6" />
               Ver Instagram
             </Button>
