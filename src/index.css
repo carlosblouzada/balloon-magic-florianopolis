@@ -104,6 +104,11 @@ All colors MUST be HSL.
   100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
 }
 
+@keyframes gooey-morph {
+  0%, 100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+  50% { border-radius: 60% 40% 30% 70% / 60% 50% 40% 50%; }
+}
+
 .animate-float {
   animation: float 6s ease-in-out infinite;
 }
@@ -121,4 +126,14 @@ All colors MUST be HSL.
   background: var(--gradient-glass);
   backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border);
+}
+
+/* Smooth scrolling for section navigation */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar for infinite carousel */
+.overflow-x-hidden::-webkit-scrollbar {
+  display: none;
 }

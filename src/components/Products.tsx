@@ -3,6 +3,7 @@ import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { MessageCircle, Sparkles, Flower2, Building2, Trees } from "lucide-react";
+import InfiniteCarousel from "@/components/InfiniteCarousel";
 
 const Products = () => {
   const ref = useRef(null);
@@ -56,6 +57,8 @@ const Products = () => {
             Soluções completas para transformar seu evento em uma experiência inesquecível
           </p>
         </motion.div>
+
+        <InfiniteCarousel />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {products.map((product, index) => {
