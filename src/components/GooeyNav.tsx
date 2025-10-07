@@ -11,8 +11,10 @@ const GooeyNav = () => {
     { id: "hero", label: "Início" },
     { id: "about", label: "Nossa História" },
     { id: "gallery", label: "Galeria" },
+    { id: "catalogs", label: "Catálogos" },
     { id: "products", label: "Produtos" },
     { id: "testimonials", label: "Depoimentos" },
+    { id: "location", label: "Localização" },
     { id: "cta", label: "Contato" },
   ];
 
