@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface LoadingScreenProps {
@@ -6,27 +6,14 @@ interface LoadingScreenProps {
 }
 
 const LoadingScreen = ({ onLoadingComplete }: LoadingScreenProps) => {
-  const [isVideoEnded, setIsVideoEnded] = useState(false);
-
   useEffect(() => {
-    const video = document.getElementById('loading-video') as HTMLVideoElement;
-    
-    if (video) {
-      video.play().catch((error) => {
-        console.log("Autoplay prevented:", error);
-        // Se o autoplay falhar, termina o loading após 3 segundos
-        setTimeout(() => {
-          setIsVideoEnded(true);
-          setTimeout(onLoadingComplete, 500);
-        }, 3000);
-      });
-    }
-  }, [onLoadingComplete]);
+    // GIF dura aproximadamente 3 segundos, depois completa o loading
+    const timer = setTimeout(() => {
+      onLoadingComplete();
+    }, 3000);
 
-  const handleVideoEnd = () => {
-    setIsVideoEnded(true);
-    setTimeout(onLoadingComplete, 500);
-  };
+    return () => clearTimeout(timer);
+  }, [onLoadingComplete]);
 
   return (
     <AnimatePresence>
@@ -36,16 +23,11 @@ const LoadingScreen = ({ onLoadingComplete }: LoadingScreenProps) => {
         transition={{ duration: 0.5 }}
         className="fixed inset-0 z-[100] bg-black flex items-center justify-center"
       >
-        <video
-          id="loading-video"
-          className="w-full h-full object-cover"
-          playsInline
-          muted
-          onEnded={handleVideoEnd}
-          preload="auto"
-        >
-          <source src="/videos/loading.mp4" type="video/mp4" />
-        </video>
+        <img
+          src="/videos/loading.gif"
+          alt="Carregando..."
+          className="w-full h-full object-contain"
+        />
       </motion.div>
     </AnimatePresence>
   );
