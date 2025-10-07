@@ -1,0 +1,136 @@
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
+import { Button } from "@/components/ui/button";
+import { Download, MessageCircle, Heart, Sparkles, Music, TreePine } from "lucide-react";
+
+const Catalogs = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  const catalogs = [
+    {
+      icon: Heart,
+      title: "Dia das Mães",
+      description: "Boxes especiais e arranjos encantadores para celebrar o amor de mãe",
+      pdfPath: "/catalogos/catalogo-dia-das-maes.pdf",
+      color: "from-pink-500/20 to-red-500/20",
+      iconColor: "text-pink-400",
+    },
+    {
+      icon: Sparkles,
+      title: "Dia dos Namorados",
+      description: "Presentes românticos e decorações apaixonantes para seu amor",
+      pdfPath: "/catalogos/catalogo-namorados.pdf",
+      color: "from-red-500/20 to-pink-500/20",
+      iconColor: "text-red-400",
+    },
+    {
+      icon: Music,
+      title: "Festa Junina",
+      description: "Totems, esculturas e decorações temáticas para arrasar no arraiá",
+      pdfPath: "/catalogos/catalogo-festa-junina.pdf",
+      color: "from-yellow-500/20 to-orange-500/20",
+      iconColor: "text-yellow-400",
+    },
+    {
+      icon: TreePine,
+      title: "Natal (em breve)",
+      description: "Árvores decoradas e cenários natalinos para encantar seu evento",
+      pdfPath: null,
+      color: "from-green-500/20 to-red-500/20",
+      iconColor: "text-green-400",
+    },
+  ];
+
+  const handleWhatsApp = (catalogTitle: string) => {
+    const message = encodeURIComponent(`Olá! Gostaria de ver produtos de: ${catalogTitle}`);
+    window.open(`https://wa.me/5548988548811?text=${message}`, '_blank');
+  };
+
+  const handleDownload = (pdfPath: string) => {
+    window.open(pdfPath, '_blank');
+  };
+
+  return (
+    <section ref={ref} className="py-20 md:py-32 bg-gradient-to-b from-black to-gray-900 relative overflow-hidden">
+      {/* Decorative elements */}
+      <div className="absolute top-1/3 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-1/3 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+      
+      <div className="container mx-auto px-4 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-4">
+            Nossos <span className="text-primary">Catálogos</span>
+          </h2>
+          <p className="text-xl text-muted-foreground font-body max-w-2xl mx-auto">
+            Baixe nossos catálogos e inspire-se com nossas criações para cada data especial
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+          {catalogs.map((catalog, index) => {
+            const Icon = catalog.icon;
+            return (
+              <motion.div
+                key={catalog.title}
+                initial={{ opacity: 0, y: 50 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="glass-panel p-6 rounded-2xl group hover:border-primary/50 transition-all duration-300 flex flex-col"
+              >
+                <div className={`w-full h-32 rounded-xl bg-gradient-to-br ${catalog.color} flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-300`}>
+                  <Icon className={`w-16 h-16 ${catalog.iconColor}`} />
+                </div>
+                
+                <h3 className="text-xl font-display font-semibold mb-2">
+                  {catalog.title}
+                </h3>
+                <p className="text-muted-foreground font-body text-sm leading-relaxed mb-6 flex-grow">
+                  {catalog.description}
+                </p>
+
+                <div className="space-y-2">
+                  {catalog.pdfPath ? (
+                    <>
+                      <Button 
+                        className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-5 rounded-xl shadow-luxury"
+                        onClick={() => handleDownload(catalog.pdfPath)}
+                      >
+                        <Download className="mr-2 h-4 w-4" />
+                        Baixar Catálogo
+                      </Button>
+                      <Button 
+                        variant="outline"
+                        className="w-full py-5 rounded-xl"
+                        onClick={() => handleWhatsApp(catalog.title)}
+                      >
+                        <MessageCircle className="mr-2 h-4 w-4" />
+                        Peça pelo WhatsApp
+                      </Button>
+                    </>
+                  ) : (
+                    <Button 
+                      className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-5 rounded-xl shadow-luxury"
+                      onClick={() => handleWhatsApp(catalog.title)}
+                    >
+                      <MessageCircle className="mr-2 h-4 w-4" />
+                      Peça pelo WhatsApp
+                    </Button>
+                  )}
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Catalogs;

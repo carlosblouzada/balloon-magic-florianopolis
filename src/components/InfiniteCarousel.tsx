@@ -7,14 +7,14 @@ const InfiniteCarousel = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const categories = [
-    { icon: Sparkles, name: "Balões", color: "text-primary" },
-    { icon: Flower2, name: "Flores", color: "text-pink-400" },
     { icon: Trees, name: "Natal", color: "text-green-400" },
+    { icon: Heart, name: "Dia das Mães", color: "text-pink-400" },
+    { icon: Sparkles, name: "Namorados", color: "text-red-400" },
+    { icon: Cake, name: "Festa Junina", color: "text-yellow-300" },
+    { icon: Sparkles, name: "Balões Personalizados", color: "text-primary" },
+    { icon: Flower2, name: "Arranjos Florais", color: "text-pink-300" },
     { icon: Building2, name: "Corporativo", color: "text-blue-400" },
-    { icon: Heart, name: "Casamentos", color: "text-red-400" },
-    { icon: Gift, name: "Aniversários", color: "text-purple-400" },
-    { icon: Star, name: "Eventos", color: "text-yellow-300" },
-    { icon: Cake, name: "Festas", color: "text-orange-400" },
+    { icon: Gift, name: "Presentes Especiais", color: "text-purple-400" },
   ];
 
   // Duplicate items for seamless loop

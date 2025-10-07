@@ -9,7 +9,7 @@ const FinalCTA = () => {
   const isInView = useInView(ref, { once: true });
 
   const handleWhatsApp = () => {
-    window.open('https://wa.me/5548999999999?text=Olá!%20Quero%20levar%20a%20magia%20do%20Natal%20para%20meu%20evento!', '_blank');
+    window.open('https://wa.me/5548988548811?text=Olá!%20Quero%20levar%20a%20magia%20do%20Natal%20para%20meu%20evento!', '_blank');
   };
 
   const handleInstagram = () => {

@@ -34,7 +34,7 @@ const Products = () => {
 
   const handleWhatsApp = (productTitle: string) => {
     const message = encodeURIComponent(`Olá! Gostaria de saber mais sobre: ${productTitle}`);
-    window.open(`https://wa.me/5548999999999?text=${message}`, '_blank');
+    window.open(`https://wa.me/5548988548811?text=${message}`, '_blank');
   };
 
   return (

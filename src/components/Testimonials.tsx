@@ -90,7 +90,7 @@ const Testimonials = () => {
             variant="outline"
             size="lg"
             className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-semibold px-8 py-6 text-lg rounded-xl transition-all duration-300"
-            onClick={() => window.open('https://g.page/r/YOURGOOGLREVIEWLINK', '_blank')}
+            onClick={() => window.open('https://share.google/CFQmBmohRPTLse9JI', '_blank')}
           >
             <Star className="mr-2 h-5 w-5" />
             Veja mais avaliações no Google

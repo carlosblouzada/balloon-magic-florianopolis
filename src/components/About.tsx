@@ -10,7 +10,7 @@ const About = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const handleWhatsApp = () => {
-    window.open('https://wa.me/5548999999999?text=Olá!%20Gostaria%20de%20conversar%20sobre%20decoração', '_blank');
+    window.open('https://wa.me/5548988548811?text=Olá!%20Gostaria%20de%20conversar%20sobre%20decoração', '_blank');
   };
 
   return (
@@ -60,15 +60,14 @@ const About = () => {
               <h3 className="text-2xl font-display font-semibold mb-4 text-foreground">
                 Luis Carlos
               </h3>
-              <p className="text-lg text-muted-foreground leading-relaxed font-body mb-6">
-                Com formação em Nutrição e uma paixão incontrolável por criar momentos mágicos, 
-                transformei minha vida ao unir arte e celebração. A Fábrica de Balões nasceu do 
-                desejo de trazer alegria e sofisticação para cada evento.
+              <p className="text-lg text-muted-foreground leading-relaxed font-body mb-4">
+                A Fábrica de Balões com quase 30 anos de mercado na Grande Florianópolis sediada no charmoso bairro de Coqueiros, está sendo gerida há 2 anos pelo Luis Carlos Lima da Silva que tem trazido novidades ao mercado através da magia dos balões e arte, onde presentes, decoração de eventos familiares e corporativos desde intimistas até grandes eventos e o lindo e belo natal com locações de belíssimas árvores decoradas.
+              </p>
+              <p className="text-lg text-muted-foreground leading-relaxed font-body mb-4">
+                Formado em Nutrição e com MBA em Eventos de Luxo, ele sempre teve o dom de enxergar a beleza nos detalhes. Sua formação na Universidade Disney, em Orlando, ampliou sua visão sobre encantamento, excelência e a arte de criar memórias. Designer floral e especialista em decoração, Luís já foi proprietário de uma das maiores casas de festas infantis de Porto Alegre — experiência que lhe deu bagagem e sensibilidade para compreender o que realmente emociona as pessoas.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed font-body">
-                Cada decoração é pensada nos mínimos detalhes, trazendo o encanto que seu 
-                momento especial merece. Do conceito à execução, minha missão é transformar 
-                seus sonhos em realidade.
+                A Fábrica de Balões nasceu desse propósito: unir criatividade, elegância e técnica para oferecer decorações que surpreendem e encantam. Hoje, a empresa é referência em decoração com balões, flores e cenários personalizados, assinando eventos de todos os estilos — de celebrações intimistas a produções de luxo. Cada projeto é único e feito com dedicação, cuidado e arte. Aqui, cada balão carrega a missão de celebrar com estilo e emoção.
               </p>
             </div>
 

@@ -3,7 +3,7 @@ import { MessageCircle } from "lucide-react";
 
 const WhatsAppFloat = () => {
   const handleClick = () => {
-    window.open('https://wa.me/5548999999999?text=Oi', '_blank');
+    window.open('https://wa.me/5548988548811?text=Olá!%20Gostaria%20de%20mais%20informações', '_blank');
   };
 
   return (

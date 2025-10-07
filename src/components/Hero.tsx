@@ -5,7 +5,7 @@ import logo from "@/assets/logo-fabrica.png";
 
 const Hero = () => {
   const handleWhatsApp = () => {
-    window.open('https://wa.me/5548999999999?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20as%20decorações', '_blank');
+    window.open('https://wa.me/5548988548811?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20as%20decorações', '_blank');
   };
 
   const handleInstagram = () => {
