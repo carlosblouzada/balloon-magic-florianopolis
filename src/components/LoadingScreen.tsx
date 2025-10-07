@@ -32,7 +32,7 @@ const LoadingScreen = ({
     }} transition={{
       duration: 0.5
     }} className="fixed inset-0 z-[100] bg-black flex items-center justify-center">
-        <video id="loading-video" playsInline muted onEnded={handleVideoEnd} preload="auto" className="w-full h-full object-cover mx-0 px-[9px]">
+        <video id="loading-video" playsInline muted onEnded={handleVideoEnd} preload="auto" className="w-full h-full object-cover mx-0 px-[100px] py-[100px]">
           <source src="/videos/loading.mp4" type="video/mp4" />
         </video>
       </motion.div>
