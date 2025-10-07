@@ -18,33 +18,6 @@ const Hero = () => {
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background with gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black" />
-      
-      {/* Animated particles/snow effect */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(20)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-2 h-2 bg-primary/30 rounded-full"
-            initial={{ 
-              x: Math.random() * window.innerWidth, 
-              y: -20,
-              scale: Math.random() * 0.5 + 0.5
-            }}
-            animate={{
-              y: window.innerHeight + 20,
-              x: Math.random() * window.innerWidth,
-              rotate: 360,
-              opacity: [0, 1, 1, 0]
-            }}
-            transition={{
-              duration: Math.random() * 10 + 10,
-              repeat: Infinity,
-              delay: Math.random() * 5,
-              ease: "linear"
-            }}
-          />
-        ))}
-      </div>
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 text-center">

@@ -8,10 +8,12 @@ import Location from "@/components/Location";
 import FinalCTA from "@/components/FinalCTA";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import GooeyNav from "@/components/GooeyNav";
+import Particles from "@/components/Particles";
 
 const Index = () => {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background relative">
+      <Particles />
       <GooeyNav />
       <section id="hero"><Hero /></section>
       <section id="about"><About /></section>
