@@ -87,9 +87,14 @@ const Testimonials = () => {
         duration: 0.6,
         delay: 0.6
       }} className="text-center">
-          <Button variant="outline" size="lg" onClick={() => window.open('https://share.google/CFQmBmohRPTLse9JI', '_blank')} className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-semibold text-lg rounded-xl transition-all duration-300 px-0 py-0 my-0">
+          <Button
+            variant="outline"
+            size="default"
+            onClick={() => window.open('https://share.google/CFQmBmohRPTLse9JI', '_blank')}
+            className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-semibold rounded-xl transition-all duration-300 px-4 py-2 md:px-6 md:py-3 text-sm md:text-base"
+          >
             <Star className="mr-2 h-5 w-5" />
-            Veja mais avaliações no Google
+            <span className="whitespace-normal">Veja mais avaliações no Google</span>
           </Button>
         </motion.div>
       </div>

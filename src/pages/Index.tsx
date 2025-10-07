@@ -11,7 +11,7 @@ import GooeyNav from "@/components/GooeyNav";
 
 const Index = () => {
   return (
-    <main className="min-h-screen bg-background">
+  <main className="min-h-screen">
       <GooeyNav />
       <section id="hero"><Hero /></section>
       <section id="about"><About /></section>

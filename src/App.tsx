@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import SplashCursor from "@/components/SplashCursor";
 import LoadingScreen from "@/components/LoadingScreen";
+import GlobalParticles from "@/components/GlobalParticles";
 import { AnimatePresence } from "framer-motion";
 
 const queryClient = new QueryClient();
@@ -44,6 +45,7 @@ const App = () => {
         {showContent && (
           <>
             <SplashCursor />
+            <GlobalParticles />
             <Toaster />
             <Sonner />
             <BrowserRouter>

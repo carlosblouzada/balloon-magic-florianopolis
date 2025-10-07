@@ -85,37 +85,39 @@ const GooeyNav = () => {
             opacity: 0
           }} className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[999]" onClick={() => setIsOpen(false)} />
               
-              {/* Menu */}
-              <motion.nav initial={{
-            x: "100%"
-          }} animate={{
-            x: 0
-          }} exit={{
-            x: "100%"
-          }} transition={{
-            type: "spring",
-            damping: 30,
-            stiffness: 300
-          }} className="fixed top-0 right-0 bottom-0 w-80 bg-gradient-to-br from-gray-900 via-black to-gray-900 border-l border-primary/30 z-[1000] flex flex-col justify-center px-6 shadow-2xl">
-                <div className="space-y-3">
-                  {sections.map((section, index) => <motion.button key={section.id} onClick={() => scrollToSection(section.id)} initial={{
-                opacity: 0,
-                x: 20
-              }} animate={{
-                opacity: 1,
-                x: 0
-              }} transition={{
-                delay: index * 0.05
-              }} className={`block w-full text-left px-6 py-4 rounded-xl text-base font-body font-medium transition-all ${activeSection === section.id ? "bg-primary text-primary-foreground shadow-glow" : "bg-muted/10 text-foreground hover:bg-muted/20 hover:text-primary"}`} whileHover={{
-                scale: 1.02,
-                x: 4
-              }} whileTap={{
-                scale: 0.98
-              }}>
-                      {section.label}
-                    </motion.button>)}
-                </div>
-              </motion.nav>
+                    {/* Menu: dropdown from top */}
+                    <motion.nav initial={{
+                  y: "-100%",
+                  opacity: 0
+                }} animate={{
+                  y: 0,
+                  opacity: 1
+                }} exit={{
+                  y: "-100%",
+                  opacity: 0
+                }} transition={{
+                  type: "spring",
+                  damping: 30,
+                  stiffness: 300
+                }} className="fixed top-0 left-0 right-0 bg-gradient-to-b from-gray-900 via-black to-gray-900 border-b border-primary/30 z-[1000] flex flex-col items-center px-4 py-6 shadow-2xl">
+                      <div className="w-full max-w-xl space-y-3">
+                        {sections.map((section, index) => <motion.button key={section.id} onClick={() => scrollToSection(section.id)} initial={{
+                      opacity: 0,
+                      y: -8
+                    }} animate={{
+                      opacity: 1,
+                      y: 0
+                    }} transition={{
+                      delay: index * 0.04
+                    }} className={`block w-full text-left px-6 py-3 rounded-xl text-base font-body font-medium transition-all ${activeSection === section.id ? "bg-primary text-primary-foreground shadow-glow" : "bg-muted/10 text-foreground hover:bg-muted/20 hover:text-primary"}`} whileHover={{
+                      scale: 1.02
+                    }} whileTap={{
+                      scale: 0.98
+                    }}>
+                            {section.label}
+                          </motion.button>)}
+                      </div>
+                    </motion.nav>
             </>}
         </AnimatePresence>
       </>;
