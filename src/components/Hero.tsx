@@ -59,7 +59,7 @@ const Hero = () => {
         </motion.div>
 
         <motion.div
-          className="glass-panel max-w-4xl mx-auto p-8 md:p-12 rounded-2xl"
+          className="max-w-4xl mx-auto p-8 md:p-12"
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
