@@ -113,32 +113,18 @@ const GooeyNav = () => {
   }
 
   return (
-    <nav className="fixed top-8 right-8 z-[1000] glass-panel rounded-full px-6 py-4">
-      <svg className="absolute" width="0" height="0">
-        <defs>
-          <filter id="gooey">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
-            <feColorMatrix
-              in="blur"
-              mode="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
-              result="gooey"
-            />
-          </filter>
-        </defs>
-      </svg>
-
-      <ul className="flex items-center gap-2" style={{ filter: "url(#gooey)" }}>
+    <nav className="fixed top-8 right-8 z-[1000] glass-panel rounded-full px-6 py-4 shadow-luxury">
+      <ul className="flex items-center gap-2">
         {sections.map((section) => (
           <motion.li key={section.id}>
             <motion.button
               onClick={() => scrollToSection(section.id)}
-              className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${
+              className={`px-4 py-2 rounded-full text-sm font-semibold font-body transition-all ${
                 activeSection === section.id
                   ? "bg-primary text-primary-foreground shadow-glow"
-                  : "bg-white/5 text-white/70 hover:bg-white/10 hover:text-white"
+                  : "bg-muted/20 text-foreground hover:bg-muted/40 hover:text-primary"
               }`}
-              whileHover={{ scale: 1.1 }}
+              whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
               {section.label}
