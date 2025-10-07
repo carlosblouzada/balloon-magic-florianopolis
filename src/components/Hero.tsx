@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { MessageCircle, Instagram } from "lucide-react";
 import logo from "@/assets/logo-fabrica.png";
+import { TextAnimation } from "./TextAnimation";
+import { ScrollFloat } from "./ScrollFloat";
 
 const Hero = () => {
   const handleWhatsApp = () => {
@@ -46,17 +48,19 @@ const Hero = () => {
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <img 
-            src={logo} 
-            alt="Fábrica de Balões" 
-            className="w-48 md:w-64 mx-auto mb-8 animate-float"
-          />
-        </motion.div>
+        <ScrollFloat yOffset={50}>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <img 
+              src={logo} 
+              alt="Fábrica de Balões" 
+              className="w-48 md:w-64 mx-auto mb-8 animate-float"
+            />
+          </motion.div>
+        </ScrollFloat>
 
         <motion.div
           className="max-w-4xl mx-auto p-8 md:p-12"
@@ -64,15 +68,12 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <motion.h1 
+          <TextAnimation 
             className="text-4xl md:text-6xl lg:text-7xl font-display font-bold mb-6 text-foreground"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+            delay={0.4}
           >
-            Transformamos sonhos em{" "}
-            <span className="text-primary">cenários encantadores</span>
-          </motion.h1>
+            Transformamos sonhos em cenários encantadores
+          </TextAnimation>
 
           <motion.p 
             className="text-xl md:text-2xl text-muted-foreground mb-8 font-body"
