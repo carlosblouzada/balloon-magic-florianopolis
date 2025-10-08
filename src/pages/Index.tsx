@@ -8,6 +8,7 @@ import Location from "@/components/Location";
 import FinalCTA from "@/components/FinalCTA";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import GooeyNav from "@/components/GooeyNav";
+import EngagementModal from "@/components/EngagementModal";
 
 const Index = () => {
   return (
@@ -22,6 +23,7 @@ const Index = () => {
       <section id="location"><Location /></section>
       <section id="cta"><FinalCTA /></section>
       <WhatsAppFloat />
+      <EngagementModal />
     </main>
   );
 };
