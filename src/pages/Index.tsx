@@ -8,13 +8,11 @@ import Location from "@/components/Location";
 import FinalCTA from "@/components/FinalCTA";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import GooeyNav from "@/components/GooeyNav";
-import SplashCursor from "@/components/SplashCursor";
 
 const Index = () => {
   return (
   <main className="min-h-screen">
       <GooeyNav />
-      <SplashCursor />
       <section id="hero"><Hero /></section>
       <section id="about"><About /></section>
       <section id="gallery"><Gallery /></section>
