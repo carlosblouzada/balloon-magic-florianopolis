@@ -14,7 +14,7 @@ const About = () => {
   };
 
   return (
-    <section ref={ref} className="py-20 md:py-32 bg-gradient-to-b from-black to-gray-900 relative overflow-hidden">
+    <section ref={ref} className="py-20 md:py-32 bg-gradient-to-b from-black to-black relative overflow-hidden">
       {/* Decorative elements */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />

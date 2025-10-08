@@ -17,7 +17,7 @@ const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background with gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black" />
+      <div className="absolute inset-0 bg-gradient-to-br from-black to-black" />
       
       {/* Animated particles/snow effect */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
