@@ -4,53 +4,58 @@ import { X } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 
 const EngagementModal = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [hasShown, setHasShown] = useState(false);
+  const [isScrollModalOpen, setIsScrollModalOpen] = useState(false);
+  const [isTimeModalOpen, setIsTimeModalOpen] = useState(false);
+  const [hasShownScrollModal, setHasShownScrollModal] = useState(false);
+  const [hasShownTimeModal, setHasShownTimeModal] = useState(false);
 
+  // Modal de 70% de scroll
   useEffect(() => {
-    if (hasShown) return;
+    if (hasShownScrollModal) return;
 
-    let triggered = false;
-
-    // Timer de 40 segundos
-    const timer = setTimeout(() => {
-      if (!triggered) {
-        setIsOpen(true);
-        setHasShown(true);
-        triggered = true;
-      }
-    }, 40000);
-
-    // Listener de scroll (70%)
     const handleScroll = () => {
-      if (triggered) return;
-      
       const scrolled = window.scrollY;
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       const scrollPercentage = (scrolled / totalHeight) * 100;
 
-      if (scrollPercentage >= 70) {
-        setIsOpen(true);
-        setHasShown(true);
-        triggered = true;
+      if (scrollPercentage >= 70 && !hasShownScrollModal) {
+        setIsScrollModalOpen(true);
+        setHasShownScrollModal(true);
       }
     };
 
     window.addEventListener('scroll', handleScroll);
 
     return () => {
-      clearTimeout(timer);
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [hasShown]);
+  }, [hasShownScrollModal]);
 
-  const handleWhatsAppClick = () => {
+  // Modal de 40 segundos
+  useEffect(() => {
+    if (hasShownTimeModal) return;
+
+    const timer = setTimeout(() => {
+      setIsTimeModalOpen(true);
+      setHasShownTimeModal(true);
+    }, 40000);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [hasShownTimeModal]);
+
+  const handleWhatsAppClick = (modalType: 'scroll' | 'time') => {
     window.open('https://wa.me/5548988548811?text=Olá!%20Gostaria%20de%20mais%20informações', '_blank');
-    setIsOpen(false);
+    if (modalType === 'scroll') {
+      setIsScrollModalOpen(false);
+    } else {
+      setIsTimeModalOpen(false);
+    }
   };
 
-  return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+  const renderModal = (isOpen: boolean, onClose: () => void, modalType: 'scroll' | 'time') => (
+    <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-md border-0 bg-transparent p-0 shadow-none">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
@@ -86,11 +91,11 @@ const EngagementModal = () => {
           <div className="relative bg-black/90 backdrop-blur-xl border border-primary/20 rounded-2xl p-6 md:p-8 shadow-[0_0_40px_rgba(255,215,0,0.3)]">
             {/* Botão fechar */}
             <button
-              onClick={() => setIsOpen(false)}
-              className="absolute top-3 right-3 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+              onClick={onClose}
+              className="absolute -top-2 -right-2 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-primary hover:bg-primary/80 text-black transition-all shadow-lg hover:scale-110"
               aria-label="Fechar"
             >
-              <X className="w-4 h-4" />
+              <X className="w-5 h-5 font-bold" />
             </button>
 
             {/* Conteúdo */}
@@ -99,7 +104,7 @@ const EngagementModal = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="text-xl md:text-2xl font-display font-bold text-white leading-tight pr-6"
+                className="text-xl md:text-2xl font-display font-bold text-white leading-tight"
               >
                 🎄 Leve a magia do Natal para o seu evento!
               </motion.h2>
@@ -121,7 +126,7 @@ const EngagementModal = () => {
                 transition={{ delay: 0.4 }}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={handleWhatsAppClick}
+                onClick={() => handleWhatsAppClick(modalType)}
                 className="relative bg-primary text-black font-bold py-4 px-8 rounded-lg shadow-[0_0_20px_rgba(255,215,0,0.5)] hover:shadow-[0_0_30px_rgba(255,215,0,0.7)] transition-all duration-300"
               >
                 <motion.span
@@ -137,6 +142,13 @@ const EngagementModal = () => {
         </motion.div>
       </DialogContent>
     </Dialog>
+  );
+
+  return (
+    <>
+      {renderModal(isScrollModalOpen, () => setIsScrollModalOpen(false), 'scroll')}
+      {renderModal(isTimeModalOpen, () => setIsTimeModalOpen(false), 'time')}
+    </>
   );
 };
 
