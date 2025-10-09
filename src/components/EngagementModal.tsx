@@ -38,7 +38,7 @@ const EngagementModal = () => {
     const timer = setTimeout(() => {
       setIsTimeModalOpen(true);
       setHasShownTimeModal(true);
-    }, 10000);
+    }, 20000);
 
     return () => {
       clearTimeout(timer);
