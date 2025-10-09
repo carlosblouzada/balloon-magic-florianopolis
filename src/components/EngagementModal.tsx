@@ -24,10 +24,10 @@ const EngagementModal = () => {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener("scroll", handleScroll);
     };
   }, [hasShownScrollModal]);
 
@@ -38,23 +38,23 @@ const EngagementModal = () => {
     const timer = setTimeout(() => {
       setIsTimeModalOpen(true);
       setHasShownTimeModal(true);
-    }, 40000);
+    }, 10000);
 
     return () => {
       clearTimeout(timer);
     };
   }, [hasShownTimeModal]);
 
-  const handleWhatsAppClick = (modalType: 'scroll' | 'time') => {
-    window.open('https://wa.me/5548988548811?text=Olá!%20Gostaria%20de%20mais%20informações', '_blank');
-    if (modalType === 'scroll') {
+  const handleWhatsAppClick = (modalType: "scroll" | "time") => {
+    window.open("https://wa.me/5548988548811?text=Olá!%20Gostaria%20de%20mais%20informações", "_blank");
+    if (modalType === "scroll") {
       setIsScrollModalOpen(false);
     } else {
       setIsTimeModalOpen(false);
     }
   };
 
-  const renderModal = (isOpen: boolean, onClose: () => void, modalType: 'scroll' | 'time') => (
+  const renderModal = (isOpen: boolean, onClose: () => void, modalType: "scroll" | "time") => (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-md border-0 bg-transparent p-0 shadow-none">
         <motion.div
@@ -146,8 +146,8 @@ const EngagementModal = () => {
 
   return (
     <>
-      {renderModal(isScrollModalOpen, () => setIsScrollModalOpen(false), 'scroll')}
-      {renderModal(isTimeModalOpen, () => setIsTimeModalOpen(false), 'time')}
+      {renderModal(isScrollModalOpen, () => setIsScrollModalOpen(false), "scroll")}
+      {renderModal(isTimeModalOpen, () => setIsTimeModalOpen(false), "time")}
     </>
   );
 };
