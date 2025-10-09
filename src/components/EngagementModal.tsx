@@ -8,19 +8,21 @@ const EngagementModal = () => {
   const [isTimeModalOpen, setIsTimeModalOpen] = useState(false);
   const [hasShownScrollModal, setHasShownScrollModal] = useState(false);
   const [hasShownTimeModal, setHasShownTimeModal] = useState(false);
+  const [hasShownAnyModal, setHasShownAnyModal] = useState(false);
 
   // Modal de 70% de scroll
   useEffect(() => {
-    if (hasShownScrollModal) return;
+    if (hasShownScrollModal || hasShownAnyModal) return;
 
     const handleScroll = () => {
       const scrolled = window.scrollY;
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       const scrollPercentage = (scrolled / totalHeight) * 100;
 
-      if (scrollPercentage >= 70 && !hasShownScrollModal) {
+      if (scrollPercentage >= 70 && !hasShownScrollModal && !hasShownAnyModal) {
         setIsScrollModalOpen(true);
         setHasShownScrollModal(true);
+        setHasShownAnyModal(true);
       }
     };
 
@@ -29,21 +31,24 @@ const EngagementModal = () => {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, [hasShownScrollModal]);
+  }, [hasShownScrollModal, hasShownAnyModal]);
 
   // Modal de 20 segundos
   useEffect(() => {
-    if (hasShownTimeModal) return;
+    if (hasShownTimeModal || hasShownAnyModal) return;
 
     const timer = setTimeout(() => {
-      setIsTimeModalOpen(true);
-      setHasShownTimeModal(true);
+      if (!hasShownAnyModal) {
+        setIsTimeModalOpen(true);
+        setHasShownTimeModal(true);
+        setHasShownAnyModal(true);
+      }
     }, 20000);
 
     return () => {
       clearTimeout(timer);
     };
-  }, [hasShownTimeModal]);
+  }, [hasShownTimeModal, hasShownAnyModal]);
 
   const handleWhatsAppClick = (modalType: "scroll" | "time") => {
     window.open("https://wa.me/5548988548811?text=Olá!%20Gostaria%20de%20mais%20informações", "_blank");
