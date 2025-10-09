@@ -18,7 +18,7 @@ const EngagementModal = () => {
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       const scrollPercentage = (scrolled / totalHeight) * 100;
 
-      if (scrollPercentage >= 70 && !hasShownScrollModal) {
+      if (scrollPercentage >= 80 && !hasShownScrollModal) {
         setIsScrollModalOpen(true);
         setHasShownScrollModal(true);
       }
@@ -64,7 +64,7 @@ const EngagementModal = () => {
             <p>Que tal trazer essa magia para o seu próximo evento?</p>
             <p className="font-semibold">Fale com a gente pelo WhatsApp agora mesmo!</p>
           </>
-        )
+        ),
       };
     } else {
       return {
@@ -75,14 +75,14 @@ const EngagementModal = () => {
             <p>Quer transformar seu evento com a nossa equipe?</p>
             <p className="font-semibold">Clique no botão de WhatsApp abaixo e fale com a gente!</p>
           </>
-        )
+        ),
       };
     }
   };
 
   const renderModal = (isOpen: boolean, onClose: () => void, modalType: "scroll" | "time") => {
     const content = getModalContent(modalType);
-    
+
     return (
       <Dialog open={isOpen} onOpenChange={onClose}>
         <DialogContent className="max-w-[90vw] sm:max-w-md border-0 bg-transparent p-0 shadow-none">
