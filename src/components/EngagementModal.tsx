@@ -10,21 +10,29 @@ const EngagementModal = () => {
   useEffect(() => {
     if (hasShown) return;
 
+    let triggered = false;
+
     // Timer de 40 segundos
     const timer = setTimeout(() => {
-      setIsOpen(true);
-      setHasShown(true);
+      if (!triggered) {
+        setIsOpen(true);
+        setHasShown(true);
+        triggered = true;
+      }
     }, 40000);
 
     // Listener de scroll (70%)
     const handleScroll = () => {
+      if (triggered) return;
+      
       const scrolled = window.scrollY;
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       const scrollPercentage = (scrolled / totalHeight) * 100;
 
-      if (scrollPercentage >= 70 && !hasShown) {
+      if (scrollPercentage >= 70) {
         setIsOpen(true);
         setHasShown(true);
+        triggered = true;
       }
     };
 
@@ -75,37 +83,37 @@ const EngagementModal = () => {
           </div>
 
           {/* Card principal */}
-          <div className="relative bg-black/90 backdrop-blur-xl border border-primary/20 rounded-2xl p-8 shadow-[0_0_40px_rgba(255,215,0,0.3)]">
+          <div className="relative bg-black/90 backdrop-blur-xl border border-primary/20 rounded-2xl p-6 md:p-8 shadow-[0_0_40px_rgba(255,215,0,0.3)]">
             {/* Botão fechar */}
             <button
               onClick={() => setIsOpen(false)}
-              className="absolute top-4 right-4 text-white/60 hover:text-white transition-colors"
+              className="absolute top-3 right-3 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
               aria-label="Fechar"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
 
             {/* Conteúdo */}
-            <div className="space-y-6 text-center">
+            <div className="space-y-5 text-center pt-2">
               <motion.h2
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="text-2xl md:text-3xl font-display font-bold text-white"
+                className="text-xl md:text-2xl font-display font-bold text-white leading-tight pr-6"
               >
                 🎄 Leve a magia do Natal para o seu evento!
               </motion.h2>
 
-              <motion.p
+              <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="text-white/90 text-base md:text-lg leading-relaxed"
+                className="text-white/90 text-sm md:text-base leading-relaxed space-y-2"
               >
-                Ei! Vi que você está curtindo nossas decorações ✨<br />
-                Quer transformar seu evento com a nossa equipe?<br />
-                Clique no botão de WhatsApp abaixo e fale com a gente!
-              </motion.p>
+                <p>Ei! Vi que você está curtindo nossas decorações ✨</p>
+                <p>Quer transformar seu evento com a nossa equipe?</p>
+                <p className="font-semibold">Clique no botão de WhatsApp abaixo e fale com a gente!</p>
+              </motion.div>
 
               <motion.button
                 initial={{ opacity: 0, y: 10 }}
