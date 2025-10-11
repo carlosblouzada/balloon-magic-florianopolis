@@ -1,12 +1,15 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Download, MessageCircle, Heart, Sparkles, Music, TreePine } from "lucide-react";
+import LeadCaptureModal from "@/components/LeadCaptureModal";
 
 const Catalogs = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [isLeadModalOpen, setIsLeadModalOpen] = useState(false);
+  const [selectedCatalog, setSelectedCatalog] = useState<{ title: string; pdfPath: string } | null>(null);
 
   const catalogs = [
     {
@@ -48,8 +51,15 @@ const Catalogs = () => {
     window.open(`https://wa.me/5548988548811?text=${message}`, '_blank');
   };
 
-  const handleDownload = (pdfPath: string) => {
-    window.open(pdfPath, '_blank');
+  const handleDownloadClick = (catalogTitle: string, pdfPath: string) => {
+    setSelectedCatalog({ title: catalogTitle, pdfPath });
+    setIsLeadModalOpen(true);
+  };
+
+  const handleLeadSubmit = () => {
+    if (selectedCatalog) {
+      window.open(selectedCatalog.pdfPath, '_blank');
+    }
   };
 
   return (
@@ -100,7 +110,7 @@ const Catalogs = () => {
                     <>
                       <Button 
                         className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-5 rounded-xl shadow-luxury"
-                        onClick={() => handleDownload(catalog.pdfPath)}
+                        onClick={() => handleDownloadClick(catalog.title, catalog.pdfPath)}
                       >
                         <Download className="mr-2 h-4 w-4" />
                         Baixar Catálogo
@@ -128,6 +138,15 @@ const Catalogs = () => {
           })}
         </div>
       </div>
+
+      {selectedCatalog && (
+        <LeadCaptureModal
+          isOpen={isLeadModalOpen}
+          onClose={() => setIsLeadModalOpen(false)}
+          catalogTitle={selectedCatalog.title}
+          onSubmit={handleLeadSubmit}
+        />
+      )}
     </section>
   );
 };
