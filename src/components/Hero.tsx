@@ -81,7 +81,7 @@ const Hero = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            Decoração com balões, flores e locações de árvores de Natal
+            Organização e decoração de eventos, artigos para presente e locação de árvores de Natal
             <br />
             <span className="text-primary font-medium">Florianópolis • Coqueiros</span>
           </motion.p>
