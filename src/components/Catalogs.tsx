@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Download, MessageCircle, Heart, Sparkles, Music, TreePine } from "lucide-react";
+import { Download, MessageCircle, Heart, Sparkles, Music, TreePine, CircleDot, Frame, Box } from "lucide-react";
 import LeadCaptureModal from "@/components/LeadCaptureModal";
 
 const Catalogs = () => {
@@ -35,6 +35,30 @@ const Catalogs = () => {
       pdfPath: "/catalogos/catalogo-festa-junina.pdf",
       color: "from-yellow-500/20 to-orange-500/20",
       iconColor: "text-yellow-400",
+    },
+    {
+      icon: CircleDot,
+      title: "Arcos",
+      description: "Arcos decorativos em balões para entradas e espaços especiais",
+      pdfPath: "/catalogos/catalogo-arcos.pdf",
+      color: "from-blue-500/20 to-purple-500/20",
+      iconColor: "text-blue-400",
+    },
+    {
+      icon: Frame,
+      title: "Guirlandas e Murais",
+      description: "Guirlandas orgânicas e murais personalizados para decorar ambientes",
+      pdfPath: "/catalogos/catalogo-guirlandas-murais.pdf",
+      color: "from-purple-500/20 to-pink-500/20",
+      iconColor: "text-purple-400",
+    },
+    {
+      icon: Box,
+      title: "Totens",
+      description: "Totens e esculturas de balões para eventos e celebrações",
+      pdfPath: "/catalogos/catalogo-totens.pdf",
+      color: "from-cyan-500/20 to-blue-500/20",
+      iconColor: "text-cyan-400",
     },
     {
       icon: TreePine,
