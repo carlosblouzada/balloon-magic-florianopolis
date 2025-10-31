@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Download, MessageCircle, Heart, Sparkles, Music, TreePine, CircleDot, Frame, Box } from "lucide-react";
+import { Download, MessageCircle, Heart, Sparkles, Music, TreePine, CircleDot, Frame, Box, Gift } from "lucide-react";
 import LeadCaptureModal from "@/components/LeadCaptureModal";
 
 const Catalogs = () => {
@@ -62,11 +62,19 @@ const Catalogs = () => {
     },
     {
       icon: TreePine,
-      title: "Natal (em breve)",
+      title: "Natal",
       description: "Árvores decoradas e cenários natalinos para encantar seu evento",
-      pdfPath: null,
+      pdfPath: "/catalogos/catalogo-natal.pdf",
       color: "from-green-500/20 to-red-500/20",
       iconColor: "text-green-400",
+    },
+    {
+      icon: Gift,
+      title: "Mais catálogos em breve",
+      description: "Novos catálogos e coleções especiais estão a caminho",
+      pdfPath: null,
+      color: "from-gray-500/20 to-gray-400/20",
+      iconColor: "text-gray-400",
     },
   ];
 
