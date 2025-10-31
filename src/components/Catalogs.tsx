@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Download, MessageCircle, Heart, Sparkles, Music, TreePine, CircleDot, Frame, Box, Gift } from "lucide-react";
+import { Download, MessageCircle, Heart, Sparkles, PartyPopper, TreePine, Circle, Flower2, Award, Package } from "lucide-react";
 import LeadCaptureModal from "@/components/LeadCaptureModal";
 
 const Catalogs = () => {
@@ -13,7 +13,7 @@ const Catalogs = () => {
 
   const catalogs = [
     {
-      icon: Heart,
+      icon: Flower2,
       title: "Dia das Mães",
       description: "Boxes especiais e arranjos encantadores para celebrar o amor de mãe",
       pdfPath: "/catalogos/catalogo-dia-das-maes.pdf",
@@ -21,7 +21,7 @@ const Catalogs = () => {
       iconColor: "text-pink-400",
     },
     {
-      icon: Sparkles,
+      icon: Heart,
       title: "Dia dos Namorados",
       description: "Presentes românticos e decorações apaixonantes para seu amor",
       pdfPath: "/catalogos/catalogo-namorados.pdf",
@@ -29,7 +29,7 @@ const Catalogs = () => {
       iconColor: "text-red-400",
     },
     {
-      icon: Music,
+      icon: PartyPopper,
       title: "Festa Junina",
       description: "Totems, esculturas e decorações temáticas para arrasar no arraiá",
       pdfPath: "/catalogos/catalogo-festa-junina.pdf",
@@ -37,7 +37,7 @@ const Catalogs = () => {
       iconColor: "text-yellow-400",
     },
     {
-      icon: CircleDot,
+      icon: Circle,
       title: "Arcos",
       description: "Arcos decorativos em balões para entradas e espaços especiais",
       pdfPath: "/catalogos/catalogo-arcos.pdf",
@@ -45,7 +45,7 @@ const Catalogs = () => {
       iconColor: "text-blue-400",
     },
     {
-      icon: Frame,
+      icon: Flower2,
       title: "Guirlandas e Murais",
       description: "Guirlandas orgânicas e murais personalizados para decorar ambientes",
       pdfPath: "/catalogos/catalogo-guirlandas-murais.pdf",
@@ -53,7 +53,7 @@ const Catalogs = () => {
       iconColor: "text-purple-400",
     },
     {
-      icon: Box,
+      icon: Award,
       title: "Totens",
       description: "Totens e esculturas de balões para eventos e celebrações",
       pdfPath: "/catalogos/catalogo-totens.pdf",
@@ -69,7 +69,7 @@ const Catalogs = () => {
       iconColor: "text-green-400",
     },
     {
-      icon: Gift,
+      icon: Package,
       title: "Mais catálogos em breve",
       description: "Novos catálogos e coleções especiais estão a caminho",
       pdfPath: null,
