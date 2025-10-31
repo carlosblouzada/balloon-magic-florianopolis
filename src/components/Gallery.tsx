@@ -3,19 +3,26 @@ import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Instagram, ExternalLink } from "lucide-react";
+import guirlandaCoelho from "@/assets/gallery/guirlanda-coelho.jpg";
+import guirlandaLaco from "@/assets/gallery/guirlanda-laco.jpg";
+import arvorePapaiNoel from "@/assets/gallery/arvore-papai-noel.jpg";
+import arvoreXadrez from "@/assets/gallery/arvore-xadrez.jpg";
+import arvoreDisney from "@/assets/gallery/arvore-disney.jpg";
+import arvoreVermelha from "@/assets/gallery/arvore-vermelha.jpg";
+import arvoreMickeyClose from "@/assets/gallery/arvore-mickey-close.jpg";
 
 const Gallery = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  // Placeholder images - will be replaced with actual Christmas tree photos
   const galleryImages = [
-    { id: 1, caption: "Árvore de Natal Luxo Gold" },
-    { id: 2, caption: "Decoração Natalina Corporativa" },
-    { id: 3, caption: "Árvore Clássica com Balões" },
-    { id: 4, caption: "Cenário Natal Completo" },
-    { id: 5, caption: "Árvore Minimalista Elegante" },
-    { id: 6, caption: "Decoração Natalina Premium" },
+    { id: 1, image: guirlandaCoelho, caption: "Guirlanda Natalina com Candy Canes" },
+    { id: 2, image: guirlandaLaco, caption: "Guirlanda Elegante com Laço" },
+    { id: 3, image: arvorePapaiNoel, caption: "Árvore de Natal Luxo com Papai Noel" },
+    { id: 4, image: arvoreXadrez, caption: "Árvore Black & White Xadrez" },
+    { id: 5, image: arvoreDisney, caption: "Árvore Disney Mickey & Minnie" },
+    { id: 6, image: arvoreVermelha, caption: "Árvore Tradicional Vermelha" },
+    { id: 7, image: arvoreMickeyClose, caption: "Decoração Disney Personalizada" },
   ];
 
   const handleInstagram = () => {
@@ -49,39 +56,33 @@ const Gallery = () => {
               initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group relative aspect-square overflow-hidden rounded-xl glass-panel cursor-pointer"
+              className="group relative aspect-square overflow-hidden rounded-xl shadow-lg cursor-pointer"
+              whileHover={{ scale: 1.03 }}
+              onClick={handleInstagram}
             >
-              {/* Placeholder gradient background */}
-              <div className="absolute inset-0 bg-gradient-to-br from-gray-800 via-gray-900 to-black" />
+              {/* Imagem real */}
+              <img 
+                src={image.image} 
+                alt={image.caption}
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                loading="lazy"
+              />
               
-              {/* Image placeholder with icon */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center p-8">
-                  <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-primary/20 flex items-center justify-center">
-                    <span className="text-4xl">🎄</span>
-                  </div>
-                  <p className="text-foreground font-body">{image.caption}</p>
-                </div>
-              </div>
+              {/* Overlay gradiente */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
               
-              {/* Hover overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center p-6">
+              {/* Caption */}
+              <div className="absolute bottom-0 left-0 right-0 p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                <p className="text-white font-body text-sm md:text-base font-medium mb-2">{image.caption}</p>
                 <Button
                   variant="outline"
-                  className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-                  onClick={handleInstagram}
+                  size="sm"
+                  className="border-primary bg-primary/10 text-white hover:bg-primary hover:text-primary-foreground backdrop-blur-sm"
                 >
                   <Instagram className="mr-2 h-4 w-4" />
                   Ver no Instagram
                 </Button>
               </div>
-
-              {/* Hover scale effect */}
-              <motion.div
-                className="absolute inset-0"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.3 }}
-              />
             </motion.div>
           ))}
         </div>
