@@ -36,7 +36,7 @@ const LeadCaptureModal = ({ isOpen, onClose, catalogTitle, onSubmit }: LeadCaptu
       // Validar dados
       const validatedData = leadSchema.parse({ name, email, phone });
 
-      // Armazenar lead localmente (você pode integrar com backend depois)
+      // Armazenar lead localmente
       const lead = {
         ...validatedData,
         catalog: catalogTitle,
@@ -50,17 +50,31 @@ const LeadCaptureModal = ({ isOpen, onClose, catalogTitle, onSubmit }: LeadCaptu
 
       console.log("Lead capturado:", lead);
 
+      // Enviar dados do lead via WhatsApp para a empresa
+      const companyWhatsApp = "5548988548811"; // Número da Fábrica de Balões
+      const message = `*🎈 Novo Lead - Download de Catálogo*\n\n` +
+        `📚 *Catálogo:* ${catalogTitle}\n\n` +
+        `👤 *Nome:* ${validatedData.name}\n` +
+        `📧 *Email:* ${validatedData.email}\n` +
+        `📱 *Telefone:* ${validatedData.phone}\n\n` +
+        `_Lead capturado em ${new Date().toLocaleString('pt-BR')}_`;
+      
+      const whatsappUrl = `https://wa.me/${companyWhatsApp}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+
       toast({
         title: "✅ Contato registrado!",
-        description: "Seu catálogo será baixado agora. Entraremos em contato em breve!",
+        description: "Seus dados foram enviados. Preparando download do catálogo...",
       });
 
       // Limpar form e fechar
-      setName("");
-      setEmail("");
-      setPhone("");
-      onClose();
-      onSubmit();
+      setTimeout(() => {
+        setName("");
+        setEmail("");
+        setPhone("");
+        onClose();
+        onSubmit();
+      }, 1000);
     } catch (error) {
       if (error instanceof z.ZodError) {
         toast({
