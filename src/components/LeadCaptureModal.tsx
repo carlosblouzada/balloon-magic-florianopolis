@@ -96,7 +96,7 @@ const LeadCaptureModal = ({ isOpen, onClose, catalogTitle, onSubmit }: LeadCaptu
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-[90vw] sm:max-w-md border-0 bg-transparent p-0 shadow-none">
+      <DialogContent className="max-w-[90vw] sm:max-w-md border-0 bg-transparent p-0 shadow-none [&>button]:hidden">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
