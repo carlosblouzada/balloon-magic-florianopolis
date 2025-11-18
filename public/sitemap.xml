@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  
+  <!-- Página Principal -->
+  <url>
+    <loc>https://fabricadebaloes.com.br/</loc>
+    <lastmod>2025-01-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://storage.googleapis.com/gpt-engineer-file-uploads/LvRo9she56Ys4JPAOCCzWKuaaRS2/social-images/social-1759865763217-logo-fabrica.png</image:loc>
+      <image:title>Fábrica de Balões - Logo</image:title>
+      <image:caption>Fábrica de Balões - Decoração Natalina Florianópolis</image:caption>
+    </image:image>
+  </url>
+
+  <!-- Catálogos -->
+  <url>
+    <loc>https://fabricadebaloes.com.br/catalogos/catalogo-natal.pdf</loc>
+    <lastmod>2025-01-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <url>
+    <loc>https://fabricadebaloes.com.br/catalogos/catalogo-arcos.pdf</loc>
+    <lastmod>2025-01-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <url>
+    <loc>https://fabricadebaloes.com.br/catalogos/catalogo-totens.pdf</loc>
+    <lastmod>2025-01-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <url>
+    <loc>https://fabricadebaloes.com.br/catalogos/catalogo-guirlandas-murais.pdf</loc>
+    <lastmod>2025-01-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <url>
+    <loc>https://fabricadebaloes.com.br/catalogos/catalogo-dia-das-maes.pdf</loc>
+    <lastmod>2025-01-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <url>
+    <loc>https://fabricadebaloes.com.br/catalogos/catalogo-namorados.pdf</loc>
+    <lastmod>2025-01-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
+  <url>
+    <loc>https://fabricadebaloes.com.br/catalogos/catalogo-festa-junina.pdf</loc>
+    <lastmod>2025-01-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+</urlset>
