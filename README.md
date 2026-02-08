@@ -1,73 +1,67 @@
-# Welcome to your Lovable project
+# Balloon Magic Florianópolis 🎈
 
-## Project info
+Landing page da Balloon Magic Florianópolis, desenvolvida para apresentar serviços de decoração com balões, exibir galeria, catálogos e facilitar contato via WhatsApp.
 
-**URL**: https://lovable.dev/projects/5c5bafd2-e348-4558-91f9-ed9df0de7115
+## 🔗 Links
 
-## How can I edit this code?
+- Repositório: https://github.com/carlosblouzada/remix-of-louzada-support
+- Projeto Lovable: https://lovable.dev/projects/5c5bafd2-e348-4558-91f9-ed9df0de7115
 
-There are several ways of editing your application.
+## 🚀 Como rodar localmente
 
-**Use Lovable**
+### Pré-requisitos
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/5c5bafd2-e348-4558-91f9-ed9df0de7115) and start prompting.
+- Node.js 18+
+- npm
 
-Changes made via Lovable will be committed automatically to this repo.
+### Instalação
 
-**Use your preferred IDE**
+```bash
+git clone https://github.com/carlosblouzada/remix-of-louzada-support.git
+cd remix-of-louzada-support
+npm install
+```
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Ambiente de desenvolvimento
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+O Vite exibirá a URL local (geralmente `http://localhost:5173`).
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## 🛠️ Scripts disponíveis
 
-**Use GitHub Codespaces**
+- `npm run dev` — inicia o servidor de desenvolvimento.
+- `npm run build` — gera a versão de produção.
+- `npm run build:dev` — gera build no modo development.
+- `npm run preview` — pré-visualiza o build de produção.
+- `npm run lint` — executa o ESLint.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## 🧱 Stack do projeto
 
-## What technologies are used for this project?
-
-This project is built with:
-
+- React + TypeScript
 - Vite
-- TypeScript
-- React
-- shadcn-ui
 - Tailwind CSS
+- shadcn/ui + Radix UI
+- Framer Motion
+- React Query
 
-## How can I deploy this project?
+## 📁 Estrutura principal
 
-Simply open [Lovable](https://lovable.dev/projects/5c5bafd2-e348-4558-91f9-ed9df0de7115) and click on Share -> Publish.
+```text
+src/
+  components/   # Componentes da interface (Hero, Gallery, Catalogs, etc.)
+  pages/        # Páginas (Index, NotFound)
+public/         # Assets estáticos (vídeos, catálogos PDF, favicon)
+```
 
-## Can I connect a custom domain to my Lovable project?
+## 🌐 Deploy
 
-Yes, you can!
+Este projeto pode ser publicado via Lovable (Share → Publish) ou por fluxo próprio usando o build gerado por `npm run build`.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## 🤝 Contribuição
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+1. Crie uma branch para sua alteração.
+2. Faça as mudanças e valide com os scripts.
+3. Abra um PR com descrição objetiva do que foi alterado.
