@@ -17,7 +17,7 @@ const Location = () => {
   };
 
   const handleMaps = () => {
-    window.open('https://maps.google.com/?q=Rua+Desembargador+Pedro+Silva,+2107,+Coqueiros,+Florianópolis', '_blank');
+    window.open('https://maps.google.com/?q=Rua+Profa.+Emília+Boos+Schmidt,+173,+Bom+Abrigo,+Florianópolis', '_blank');
   };
 
   return (
