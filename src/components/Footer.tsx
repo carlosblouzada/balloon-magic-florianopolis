@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const Footer = () => {
   return (
-    <motion.footer 
+    <motion.footer
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
@@ -11,9 +11,9 @@ const Footer = () => {
       <div className="container mx-auto px-4 text-center">
         <p className="text-muted-foreground text-sm">
           💻 Desenvolvimento{" "}
-          <a 
-            href="https://www.louzadatech.com" 
-            target="_blank" 
+          <a
+            href="https://www.louzadatech.com.br"
+            target="_blank"
             rel="noopener noreferrer"
             className="text-primary hover:text-primary/80 transition-colors font-medium"
           >
