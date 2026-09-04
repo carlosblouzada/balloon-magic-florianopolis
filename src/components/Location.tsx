@@ -58,8 +58,9 @@ const Location = () => {
                 <div>
                   <h3 className="text-xl font-display font-semibold mb-2">Endereço</h3>
                   <p className="text-muted-foreground font-body leading-relaxed">
-                    Rua Desembargador Pedro Silva, 2107<br />
-                    Coqueiros, Florianópolis - SC
+                    R. Profa. Emília Boos Schmidt, 173<br />
+                    Bom Abrigo, Florianópolis - SC<br />
+                    CEP 88085-270
                   </p>
                   <p className="text-primary text-sm mt-2 font-medium">
                     Clique para abrir no Google Maps →
