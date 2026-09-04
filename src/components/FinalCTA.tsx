@@ -121,7 +121,7 @@ const FinalCTA = () => {
           duration: 1,
           delay: 1
         }} className="mt-12 text-muted-foreground font-body">
-            📍 Atendemos Grande Florianópolis • Coqueiros
+            📍 Atendemos Grande Florianópolis • Bom Abrigo
           </motion.p>
         </motion.div>
       </div>

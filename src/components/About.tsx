@@ -62,7 +62,7 @@ const About = () => {
                 Luis Carlos
               </h3>
               <p className="text-base lg:text-lg text-muted-foreground leading-relaxed font-body mb-3">
-                A Fábrica de Balões com quase 30 anos de mercado na Grande Florianópolis sediada no charmoso bairro de Coqueiros, está sendo gerida há 2 anos pelo Luis Carlos Lima da Silva que tem trazido novidades ao mercado através da magia dos balões e arte, onde presentes, decoração de eventos familiares e corporativos desde intimistas até grandes eventos e o lindo e belo natal com locações de belíssimas árvores decoradas.
+                A Fábrica de Balões com quase 30 anos de mercado na Grande Florianópolis sediada no bairro Bom Abrigo, está sendo gerida há 2 anos pelo Luis Carlos Lima da Silva que tem trazido novidades ao mercado através da magia dos balões e arte, onde presentes, decoração de eventos familiares e corporativos desde intimistas até grandes eventos e o lindo e belo natal com locações de belíssimas árvores decoradas.
               </p>
               <p className="text-base lg:text-lg text-muted-foreground leading-relaxed font-body mb-3">
                 Formado em Nutrição e com MBA em Eventos de Luxo, ele sempre teve o dom de enxergar a beleza nos detalhes. Sua formação na Universidade Disney, em Orlando, ampliou sua visão sobre encantamento, excelência e a arte de criar memórias. Designer floral e especialista em decoração, Luís já foi proprietário de uma das maiores casas de festas infantis de Porto Alegre — experiência que lhe deu bagagem e sensibilidade para compreender o que realmente emociona as pessoas.

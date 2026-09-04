@@ -17,7 +17,7 @@ const Location = () => {
   };
 
   const handleMaps = () => {
-    window.open('https://maps.google.com/?q=Rua+Desembargador+Pedro+Silva,+2107,+Coqueiros,+Florianópolis', '_blank');
+    window.open('https://maps.google.com/?q=Rua+Profa.+Emília+Boos+Schmidt,+173,+Bom+Abrigo,+Florianópolis', '_blank');
   };
 
   return (
@@ -37,7 +37,7 @@ const Location = () => {
             Visite nossa <span className="text-primary">loja</span>
           </h2>
           <p className="text-xl text-muted-foreground font-body max-w-2xl mx-auto">
-            Estamos no coração de Coqueiros, Florianópolis, há quase 30 anos
+            Estamos em Florianópolis, no bairro Bom Abrigo, há quase 30 anos
           </p>
         </motion.div>
 
@@ -58,8 +58,9 @@ const Location = () => {
                 <div>
                   <h3 className="text-xl font-display font-semibold mb-2">Endereço</h3>
                   <p className="text-muted-foreground font-body leading-relaxed">
-                    Rua Desembargador Pedro Silva, 2107<br />
-                    Coqueiros, Florianópolis - SC
+                    R. Profa. Emília Boos Schmidt, 173<br />
+                    Bom Abrigo, Florianópolis - SC<br />
+                    CEP 88085-270
                   </p>
                   <p className="text-primary text-sm mt-2 font-medium">
                     Clique para abrir no Google Maps →
@@ -141,7 +142,7 @@ const Location = () => {
             className="glass-panel p-2 rounded-2xl overflow-hidden h-full min-h-[500px]"
           >
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3535.9024776928387!2d-48.55196492378485!3d-27.595973776232783!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x952738c3f1c1f0a5%3A0x3e8e8f8e8e8e8e8e!2sR.%20Desembargador%20Pedro%20Silva%2C%202107%20-%20Coqueiros%2C%20Florian%C3%B3polis%20-%20SC!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+              src="https://www.google.com/maps?q=R.+Profa.+Emília+Boos+Schmidt,+173+-+Bom+Abrigo,+Florianópolis+-+SC,+88085-270&output=embed"
               width="100%"
               height="100%"
               style={{ border: 0, borderRadius: '1rem' }}
