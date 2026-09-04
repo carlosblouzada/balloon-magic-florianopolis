@@ -83,7 +83,7 @@ const Hero = () => {
           >
             Organização e decoração de eventos, artigos para presente e locação de árvores de Natal
             <br />
-            <span className="text-primary font-medium">Florianópolis • Coqueiros</span>
+            <span className="text-primary font-medium">Florianópolis • Bom Abrigo</span>
           </motion.p>
 
           <motion.div 
