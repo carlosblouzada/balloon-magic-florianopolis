@@ -37,7 +37,7 @@ const Location = () => {
             Visite nossa <span className="text-primary">loja</span>
           </h2>
           <p className="text-xl text-muted-foreground font-body max-w-2xl mx-auto">
-            Estamos no coração de Coqueiros, Florianópolis, há quase 30 anos
+            Estamos em Florianópolis, no bairro Bom Abrigo, há quase 30 anos
           </p>
         </motion.div>
 
